@@ -10,7 +10,7 @@ lab:
 
 # Create a personalized greeting
 
-In this exercise, you write a C# program that asks for the user's name and displays a personalized greeting. You practice using the `Console.WriteLine()` method to display output, the `Console.ReadLine()` method to collect user input, and string interpolation to format a custom message.
+In this exercise, you write a C# program that asks for the user's name and displays a personalized greeting. You practice using the Console.WriteLine() method to display output, the Console.ReadLine() method to collect user input, and string formatting techniques to create a custom message. You'll explore both string interpolation and composite formatting in C#.
 
 This exercise takes approximately **15** minutes.
 
@@ -94,7 +94,31 @@ Now you'll use the `name` variable to build a personalized message. You'll do th
     ```csharp
     Console.WriteLine($"Hello, {name}! It's great to meet you.");
     ```
+ 
+ Alternative approach: Using composite formatting
 
+C# also supports composite formatting, which uses numbered placeholders such as {0} to insert variable values into a string.
+
+Instead of using string interpolation, you can write the personalized greeting using the following code:
+
+csharp
+Console.WriteLine("Hello, {0}! It's great to meet you.", name);
+
+
+In this example:
+
+{0} is a placeholder that represents the first value passed after the format string.
+name is the variable whose value is inserted into the placeholder.
+Console.WriteLine() replaces {0} with the value stored in name.
+
+Both string interpolation and composite formatting produce the same output.
+
+Example output:
+
+output
+Hello, Alex! It's great to meet you.
+    
+    
 1. Run the program, enter your name when prompted, and press **Enter**.
 
 1. You should see output similar to:
@@ -117,6 +141,9 @@ Now you'll use the `name` variable to build a personalized message. You'll do th
 
     // Display a personalized greeting
     Console.WriteLine($"Hello, {name}! It's great to meet you.");
+
+    // Display a personalized greeting using composite formatting
+    Console.WriteLine("Hello, {0}! It's great to meet you.", name);
     ```
 
 1. Run the program one more time and confirm the output matches what you entered. For example:
@@ -124,6 +151,7 @@ Now you'll use the `name` variable to build a personalized message. You'll do th
     ```output
     Welcome to the greeting program!
     What is your name? Alex
+    Hello, Alex! It's great to meet you.
     Hello, Alex! It's great to meet you.
     ```
 
