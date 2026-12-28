@@ -41,25 +41,39 @@ You'll write and run your code in Visual Studio Code. The starter code for this 
 1. Select the `Billing.cs` file. It contains an empty shell for a `Calculator` class inside a `Billing` namespace — you'll add methods to it in the next section:
 
     ```csharp
-    namespace Billing
+   
+{
+    public static class Calculator
     {
-        public static class Calculator
+        public static double CalculateTax(
+            double subtotal,
+            double taxRate = 0.08)
         {
-            // Add the CalculateTax and CalculateTotal methods here
+            return subtotal * taxRate;
         }
-    }
+}
     ```
 
 1. Now select the `Program.cs` file. You'll see a set of guiding comments that act as an outline for your program — each one marks where a specific piece of code belongs:
 
     ```csharp
     // Bring in the Billing namespace
+using Billing;
 
     // Set up the order
 
+double subtotal = 49.99;
+
     // Calculate tax and total
 
+double tax = Calculator.CalculateTax(subtotal);
+ double total = Calculator.CalculateTotal(subtotal, tax);
+ 
     // Print the receipt
+
+     Console.WriteLine($"Subtotal: {subtotal:C}");
+ Console.WriteLine($"Tax:      {tax:C}");
+ Console.WriteLine($"Total:    {total:C}");
     ```
 
     Remember, comments are ignored by C# when the program runs. They're just there to help you organize your code. In the steps that follow, you'll add code beneath each comment.
